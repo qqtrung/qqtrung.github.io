@@ -1,0 +1,1759 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#080f1a" />
+    <title>Age of Shapes & Pixel League — NQ Trung Games</title>
+    <meta
+      name="description"
+      content="Play Age of Shapes and Pixel League online. Explore three stories, defend your village, score a last-second goal or hit the racetrack. Watch trailers and pick your game."
+    />
+    <meta property="og:title" content="NQ Trung — Age of Shapes & Pixel League" />
+    <meta
+      property="og:description"
+      content="Defend your village or race for the winning goal. Watch the trailers and play in your browser."
+    />
+    <meta property="og:image" content="https://qqtrung.github.io/media/share.jpg" />
+    <meta property="og:url" content="https://qqtrung.github.io/" />
+    <link rel="icon" href="media/mark.svg" />
+    <link rel="preload" href="media/font3.ttf" as="font" type="font/ttf" crossorigin />
+    <style>
+      @font-face {
+        font-family: Be;
+        src: url(media/font0.ttf);
+        font-display: swap;
+      }
+      @font-face {
+        font-family: Be;
+        src: url(media/font1.ttf);
+        font-weight: 600;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: Be;
+        src: url(media/font2.ttf);
+        font-weight: 700 900;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: Chakra;
+        src: url(media/font3.ttf);
+        font-weight: 700;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: Pixel;
+        src: url(media/font4.ttf);
+        font-display: swap;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      :root {
+        color-scheme: dark;
+        --gold: #ffc454;
+        --accent: var(--gold);
+        --bg: #080f1a;
+        --panel: #101b2a;
+        --line: #283648;
+        --dim: #acbacd;
+        scroll-behavior: smooth;
+        scroll-padding-top: 78px;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: #f6f8fc;
+        font:
+          16px/1.65 Be,
+          Arial,
+          sans-serif;
+      }
+      body.pixel {
+        --accent: #66e6ff;
+      }
+      a,
+      button {
+        font: inherit;
+        color: inherit;
+        cursor: pointer;
+        text-decoration: none;
+        touch-action: manipulation;
+      }
+      button {
+        border: 0;
+        background: none;
+        padding: 0;
+      }
+      a,
+      button,
+      .row {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        justify-content: center;
+      }
+      button,
+      a {
+        transition:
+          color 0.18s,
+          background 0.18s,
+          border-color 0.18s,
+          transform 0.18s;
+      }
+      a:hover,
+      button:hover {
+        color: var(--accent);
+      }
+      :focus-visible {
+        outline: 3px solid white;
+        outline-offset: 5px;
+      }
+      h1,
+      h2,
+      h3,
+      p,
+      figure {
+        margin: 0;
+      }
+      svg {
+        width: 21px;
+        height: 21px;
+        flex: none;
+        stroke: currentColor;
+        stroke-width: 1.8;
+        fill: none;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .wrap {
+        width: min(86%, 1320px);
+        margin: auto;
+      }
+      header {
+        background: #080f1af7;
+        position: sticky;
+        top: 0;
+        z-index: 5;
+        border-bottom: 1px solid #ffffff12;
+      }
+      .bar,
+      nav,
+      .tools,
+      .platforms,
+      .choose,
+      .pages,
+      .shelf,
+      .actions,
+      .heading,
+      footer .wrap {
+        display: flex;
+        align-items: center;
+      }
+      .bar,
+      .shelf,
+      .heading,
+      footer .wrap {
+        justify-content: space-between;
+      }
+      .bar {
+        height: 76px;
+        gap: 25px;
+      }
+      .brand {
+        font:
+          700 23px Chakra,
+          Be;
+        letter-spacing: 1px;
+        gap: 11px;
+        white-space: nowrap;
+      }
+      .brand img {
+        width: 39px;
+      }
+      .brand span span {
+        color: var(--gold);
+      }
+      nav {
+        gap: clamp(19px, 3vw, 50px);
+        height: 100%;
+      }
+      nav a {
+        height: 100%;
+        position: relative;
+        color: #c6cfdd;
+        font-weight: 600;
+        font-size: 14px;
+      }
+      nav a.active {
+        color: var(--gold);
+      }
+      nav a.active:after {
+        content: "";
+        height: 3px;
+        background: var(--gold);
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+      }
+      .tools {
+        gap: 23px;
+        font-size: 14px;
+        font-weight: 600;
+      }
+      .tools svg {
+        width: 18px;
+      }
+      .share,
+      .alt,
+      .round,
+      .more {
+        border: 1px solid #ffffff42;
+        border-radius: 9px;
+      }
+      .share {
+        padding: 8px 16px;
+      }
+      .share:hover,
+      .alt:hover,
+      .round:hover,
+      .more:hover {
+        border-color: var(--accent);
+        background: #101d2d;
+      }
+      #menu {
+        display: none;
+      }
+      .hero {
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
+        background: #060f20;
+        border-bottom: 1px solid #253349;
+      }
+      .land {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: 64% center;
+        z-index: -3;
+        opacity: 0;
+        transition: opacity 0.48s;
+      }
+      body:not(.pixel) .ageArt,
+      .pixel .pixelArt {
+        opacity: 1;
+      }
+      .hero:before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background:
+          linear-gradient(90deg, #040d1de8 0%, #040e1dac 24%, #040e1d40 45%, transparent 66%),
+          linear-gradient(0deg, #080f1a 0%, #080f1ab5 8%, transparent 29%);
+      }
+      .heroInner {
+        min-height: clamp(620px, 47vw, 790px);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 46px;
+        padding: clamp(52px, 5vw, 90px) 0 32px;
+      }
+      .copy {
+        width: min(47%, 550px);
+        margin: auto 0;
+      }
+      .genre,
+      .eyebrow {
+        color: var(--accent);
+        font-weight: 700;
+        font-size: 12px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .genre i {
+        width: 4px;
+        height: 4px;
+        background: currentColor;
+        transform: rotate(45deg);
+      }
+      .genre svg {
+        width: 22px;
+        height: 22px;
+      }
+      h1 {
+        font:
+          700 clamp(76px, 7.8vw, 126px)/0.95 Chakra,
+          Be;
+        letter-spacing: -0.045em;
+        text-transform: uppercase;
+        margin: 22px 0 20px;
+        width: fit-content;
+        filter: drop-shadow(0 4px 0 #5b3816) drop-shadow(0 6px 10px #0005);
+      }
+      h1 small {
+        font-size: 0.42em;
+        line-height: 1.1;
+        letter-spacing: 0.21em;
+        color: #fff1ce;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.36em;
+        padding-left: 0.2em;
+      }
+      h1 small:before,
+      h1 small:after {
+        content: "";
+        height: 3px;
+        flex: 1;
+        background: linear-gradient(90deg, #ba762000, #ffca5c);
+        clip-path: polygon(0 45%, 100% 0, 100% 100%, 0 55%);
+      }
+      h1 small:after {
+        transform: scaleX(-1);
+      }
+      h1 strong {
+        font-weight: 700;
+        color: #ffdf89;
+        background: linear-gradient(#fff8df 10%, #ffdc87 54%, #ffc14b 90%);
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+      .pixel h1 {
+        font:
+          normal clamp(42px, 4.55vw, 74px)/1.17 Pixel,
+          monospace;
+        letter-spacing: -0.05em;
+        filter: drop-shadow(0 5px 0 #14428f) drop-shadow(0 6px 12px #0008);
+      }
+      .pixel h1 strong {
+        display: block;
+        font-weight: 400;
+        background-image: linear-gradient(white, #69edff 70%);
+      }
+      .intro {
+        font-size: clamp(15px, 1.21vw, 18px);
+        color: #e0e7f3;
+        line-height: 1.7;
+        max-width: 475px;
+        text-shadow: 0 1px 5px #000;
+      }
+      .actions {
+        margin-top: 28px;
+        gap: 14px;
+      }
+      .primary,
+      .alt {
+        height: 54px;
+        font-size: 16px;
+        font-weight: 700;
+        border-radius: 9px;
+        padding: 0 26px;
+        white-space: nowrap;
+      }
+      .primary {
+        background: var(--accent);
+        color: #0b1523;
+        box-shadow:
+          inset 0 1px 0 #fff6,
+          0 3px 0 #a36c1e;
+      }
+      .pixel .primary {
+        box-shadow: 0 3px 0 #087c9e;
+      }
+      .primary:hover {
+        transform: translateY(-2px);
+        color: #07101e;
+        background: white;
+      }
+      .primary svg {
+        width: 26px;
+        height: 26px;
+      }
+      .alt {
+        background: #0914279c;
+        border-color: #ffffff80;
+      }
+      .alt svg {
+        width: 19px;
+      }
+      .platforms {
+        gap: 19px;
+        font-size: 13px;
+        color: #d5dfec;
+        margin-top: 23px;
+        flex-wrap: wrap;
+      }
+      .platforms a {
+        gap: 7px;
+      }
+      .platforms svg {
+        height: 16px;
+        width: 16px;
+      }
+      .platforms a + a {
+        position: relative;
+      }
+      .platforms a + a:before {
+        content: "";
+        height: 13px;
+        width: 1px;
+        background: #ffffff40;
+        margin-right: 10px;
+      }
+      .choose {
+        gap: 13px;
+      }
+      .pick {
+        padding: 6px 18px 6px 6px;
+        border: 1px solid #ffffff38;
+        background: #091322e3;
+        border-radius: 10px;
+        gap: 14px;
+        font-size: 15px;
+        font-weight: 600;
+        transition: 0.2s;
+      }
+      .pick img {
+        width: 86px;
+        height: 56px;
+        border-radius: 5px;
+        object-fit: cover;
+        object-position: 92% 46%;
+      }
+      .pick[aria-pressed="true"] {
+        border-color: var(--accent);
+        box-shadow: inset 0 0 0 1px var(--accent);
+        color: var(--accent);
+      }
+      .pick:hover {
+        transform: translateY(-3px);
+        border-color: var(--accent);
+      }
+      .pages {
+        gap: 12px;
+      }
+      .round {
+        border-radius: 50%;
+        width: 43px;
+        height: 43px;
+        background: #08111db5;
+      }
+      .counter {
+        font:
+          700 16px Chakra,
+          Be;
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        margin-right: 9px;
+        color: #b1bac7;
+      }
+      .counter b {
+        color: white;
+      }
+      .counter i {
+        display: block;
+        height: 2px;
+        width: 68px;
+        background: linear-gradient(90deg, var(--accent) 50%, #ffffff45 50%);
+      }
+      .pixel .counter i {
+        transform: rotate(180deg);
+      }
+      section.block {
+        padding: 65px 0 74px;
+      }
+      h2 {
+        font:
+          700 clamp(30px, 3.05vw, 46px)/1.24 Chakra,
+          Be;
+        letter-spacing: -0.04em;
+      }
+      h3 {
+        font-size: 19px;
+        line-height: 1.4;
+      }
+      .heading {
+        gap: 18px;
+        margin-bottom: 26px;
+      }
+      .heading h2 {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+      }
+      .heading h2:before {
+        content: "";
+        width: 5px;
+        background: var(--accent);
+        height: 0.84em;
+        transform: skew(-11deg);
+      }
+      .eyebrow {
+        margin-bottom: 10px;
+      }
+      .more {
+        font-size: 14px;
+        padding: 9px 14px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 22px;
+      }
+      .shot {
+        text-align: left;
+        display: block;
+        width: 100%;
+      }
+      .frame {
+        display: block;
+        position: relative;
+        overflow: hidden;
+        border-radius: 12px;
+        border: 1px solid #ffffff25;
+        aspect-ratio: 16/9;
+        background: #111c2d;
+      }
+      .frame img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.35s;
+      }
+      .shot:hover img {
+        transform: scale(1.06);
+      }
+      .frame svg {
+        position: absolute;
+        bottom: 13px;
+        right: 13px;
+        padding: 8px;
+        width: 34px;
+        height: 34px;
+        background: #080f1ac9;
+        border-radius: 7px;
+        color: white;
+      }
+      .shot strong {
+        display: block;
+        margin: 17px 0 6px;
+        font-size: 18px;
+      }
+      .desc,
+      .note p,
+      .controls {
+        font-size: 15px;
+        color: var(--dim);
+      }
+      .controls {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        border-top: 1px solid var(--line);
+        margin-top: 30px;
+        padding-top: 22px;
+      }
+      .controls svg {
+        color: var(--accent);
+      }
+      #guide {
+        background: #0d1725;
+        border-block: 1px solid var(--line);
+      }
+      .note {
+        padding: 24px 24px 26px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: #101c2c;
+      }
+      .note svg {
+        color: var(--accent);
+        width: 28px;
+        height: 28px;
+        margin-bottom: 14px;
+      }
+      .note p {
+        margin-top: 9px;
+      }
+      footer {
+        border-top: 1px solid var(--line);
+        font-size: 13px;
+        color: var(--dim);
+      }
+      footer .wrap {
+        padding: 24px 0;
+        gap: 15px;
+        flex-wrap: wrap;
+      }
+      dialog {
+        padding: 0;
+        width: min(1080px, 95vw);
+        max-height: 95dvh;
+        max-width: 96vw;
+        border: 1px solid #435064;
+        background: #0a1321;
+        border-radius: 12px;
+        color: white;
+      }
+      dialog::backdrop {
+        background: #010610e8;
+        backdrop-filter: blur(8px);
+      }
+      body:has(dialog[open]) {
+        overflow: hidden;
+      }
+      .dialogTop,
+      .dialogBottom {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 12px 18px;
+        gap: 10px;
+      }
+      .dialogTop {
+        font-weight: 600;
+      }
+      .dialogBottom {
+        font-size: 14px;
+      }
+      dialog video,
+      dialog img {
+        display: block;
+        width: 100%;
+        max-height: calc(95dvh - 146px);
+        object-fit: contain;
+        background: black;
+      }
+      dialog video {
+        aspect-ratio: 16/9;
+      }
+      .dialogTop button {
+        height: 35px;
+        width: 35px;
+      }
+      .dialogBottom a {
+        color: var(--accent);
+      }
+      [hidden] {
+        display: none !important;
+      }
+      @media (max-width: 1050px) {
+        .wrap {
+          width: 90%;
+        }
+        .copy {
+          width: 52%;
+        }
+        .heroInner {
+          min-height: 610px;
+        }
+        .land {
+          object-position: 59% center;
+        }
+        .hero:before {
+          background:
+            linear-gradient(90deg, #040d1df5, #040d1d94 42%, transparent 76%),
+            linear-gradient(0deg, #080f1a, #080f1a55 17%, transparent 30%);
+        }
+        nav {
+          gap: 20px;
+        }
+        .tools {
+          gap: 16px;
+        }
+        .primary,
+        .alt {
+          padding: 0 19px;
+          font-size: 15px;
+        }
+        .pick {
+          font-size: 14px;
+          padding-right: 13px;
+          gap: 10px;
+        }
+        .pick img {
+          width: 65px;
+          height: 46px;
+        }
+        .grid {
+          gap: 15px;
+        }
+        .note {
+          padding: 18px;
+        }
+        .bar {
+          gap: 15px;
+        }
+      }
+      @media (max-width: 820px) {
+        .bar {
+          height: 65px;
+        }
+        #menu {
+          display: flex;
+          width: 36px;
+          height: 40px;
+        }
+        #menu svg {
+          width: 24px;
+          height: 24px;
+        }
+        nav {
+          display: none;
+          position: absolute;
+          top: 100%;
+          left: 0;
+          width: 100%;
+          background: #091321;
+          box-shadow: 0 18px 25px #0006;
+          height: auto;
+          padding: 14px 5%;
+          border-bottom: 1px solid var(--line);
+        }
+        nav.open {
+          display: grid;
+          gap: 0;
+        }
+        nav a {
+          padding: 12px 0;
+          justify-content: start;
+        }
+        nav a.active:after {
+          display: none;
+        }
+        .copy {
+          width: 60%;
+        }
+        .land {
+          object-position: 63% center;
+        }
+        .platforms {
+          gap: 12px;
+        }
+        .platforms a + a:before {
+          margin-right: 4px;
+        }
+        .counter {
+          display: none;
+        }
+        .grid {
+          grid-template-columns: 1fr;
+        }
+        .shot {
+          display: grid;
+          grid-template-columns: 40% 1fr;
+          align-items: center;
+          gap: 18px;
+        }
+        .shot strong {
+          margin-top: 0;
+        }
+        .controls {
+          align-items: flex-start;
+        }
+      }
+      @media (max-width: 680px) {
+        .brand {
+          font-size: 19px;
+          gap: 7px;
+        }
+        .brand img {
+          width: 32px;
+        }
+        .share {
+          padding: 0;
+          border: none;
+        }
+        .share span {
+          display: none;
+        }
+        .tools {
+          gap: 18px;
+        }
+        .tools svg,
+        .share svg {
+          width: 21px;
+          height: 21px;
+        }
+        .tools button {
+          gap: 5px;
+        }
+        .heroInner {
+          padding: clamp(207px, 54vw, 300px) 0 23px;
+          gap: 32px;
+          min-height: 0;
+        }
+        .land {
+          height: clamp(285px, 76vw, 410px);
+          object-position: 95% 50%;
+        }
+        .pixel .land {
+          object-position: 91% 50%;
+        }
+        .hero:before {
+          background: linear-gradient(0deg, #080f1a 0%, #061123 97%, #06112300 100%);
+          top: clamp(278px, 75vw, 407px);
+        }
+        .hero:after {
+          content: "";
+          position: absolute;
+          z-index: -1;
+          inset: 0 0 auto;
+          height: clamp(285px, 76vw, 410px);
+          background:
+            linear-gradient(0deg, #061123 1%, #061123cc 15%, transparent 44%),
+            linear-gradient(55deg, #061123cc, transparent 55%);
+        }
+        .copy {
+          width: 100%;
+          text-align: center;
+          display: flex;
+          align-items: center;
+          flex-direction: column;
+        }
+        .genre {
+          font-size: 10px;
+          letter-spacing: 1.4px;
+          gap: 9px;
+        }
+        .genre svg {
+          width: 18px;
+        }
+        h1 {
+          font-size: clamp(60px, 16.5vw, 85px);
+          margin: 14px 0 16px;
+        }
+        .pixel h1 {
+          font-size: clamp(35px, 9.7vw, 52px);
+        }
+        .intro {
+          font-size: 14px;
+        }
+        .actions {
+          gap: 10px;
+          margin-top: 21px;
+          width: 100%;
+          justify-content: center;
+        }
+        .primary,
+        .alt {
+          font-size: 14px;
+          gap: 7px;
+          padding: 0 13px;
+          height: 49px;
+          flex: 1;
+          max-width: 185px;
+        }
+        .primary svg {
+          width: 22px;
+        }
+        .platforms {
+          margin-top: 21px;
+          justify-content: center;
+          font-size: 12px;
+          gap: 10px;
+        }
+        .platforms svg {
+          width: 15px;
+        }
+        .platforms a {
+          gap: 5px;
+        }
+        .platforms a + a:before {
+          margin-right: 3px;
+        }
+        .pages {
+          display: none;
+        }
+        .choose {
+          width: 100%;
+          gap: 10px;
+        }
+        .pick {
+          flex: 1;
+          font-size: 12px;
+          padding: 5px;
+          gap: 8px;
+        }
+        .pick img {
+          width: 40%;
+          height: 43px;
+        }
+        .heading {
+          gap: 8px;
+          margin-bottom: 20px;
+        }
+        .heading h2 {
+          font-size: 26px;
+          gap: 10px;
+        }
+        .heading .more {
+          font-size: 12px;
+          padding: 8px;
+          gap: 4px;
+        }
+        .heading .more svg {
+          width: 16px;
+        }
+        .grid {
+          gap: 24px;
+        }
+        .shot {
+          display: block;
+        }
+        .shot strong {
+          margin: 12px 0 4px;
+        }
+        section.block {
+          padding: 39px 0;
+        }
+        .note p,
+        .desc,
+        .controls {
+          font-size: 14px;
+        }
+        .dialogBottom {
+          font-size: 12px;
+          padding: 10px;
+        }
+        .round {
+          flex: none;
+        }
+      }
+      @media (max-width: 365px) {
+        .platforms {
+          gap: 8px;
+          font-size: 11px;
+        }
+        .pick {
+          font-size: 11px;
+        }
+        .tools {
+          gap: 12px;
+        }
+        .primary,
+        .alt {
+          font-size: 13px;
+          padding: 0 8px;
+        }
+        .heading h2 {
+          font-size: 22px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        :root {
+          scroll-behavior: auto;
+        }
+        * {
+          transition: none !important;
+        }
+      }
+      details {
+        border-bottom: 1px solid var(--line);
+        padding: 0 2px;
+      }
+      summary {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 20px;
+        padding: 22px 0;
+        cursor: pointer;
+        font-size: 17px;
+        font-weight: 600;
+        list-style: none;
+      }
+      summary::-webkit-details-marker {
+        display: none;
+      }
+      summary:after {
+        content: "+";
+        font: 700 24px Chakra;
+        color: var(--accent);
+      }
+      details[open] summary:after {
+        content: "−";
+      }
+      details p {
+        color: #bfcbdd;
+        padding: 0 0 24px;
+        max-width: 860px;
+        font-size: 15px;
+      }
+      #faq .heading {
+        margin-bottom: 10px;
+      }
+      .offer {
+        display: flex;
+        align-items: center;
+        isolation: isolate;
+        position: relative;
+        padding: 40px 5%;
+        overflow: hidden;
+        border-radius: 16px;
+        min-height: 265px;
+        margin-bottom: 62px;
+        border: 1px solid var(--line);
+      }
+      .offer img,
+      .offer:before {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: 70% 44%;
+        z-index: -2;
+      }
+      .offer:before {
+        content: "";
+        background: linear-gradient(90deg, #051021 2%, #071122bf 36%, transparent 76%);
+        z-index: -1;
+      }
+      .offer .eyebrow {
+        color: #e6edf6;
+      }
+      .offer button {
+        margin-top: 23px;
+        border-radius: 8px;
+        padding: 10px 18px;
+        font-weight: 700;
+        background: #f4f7fa;
+        color: #101a27;
+        font-size: 14px;
+      }
+      .offer button:hover {
+        background: var(--accent);
+      }
+      #store,
+      #sharing {
+        width: min(92%, 455px);
+        padding: 24px;
+      }
+      #store .dialogTop,
+      #sharing .dialogTop {
+        padding: 0 0 15px;
+        font-size: 19px;
+      }
+      #store p,
+      #sharing p {
+        font-size: 15px;
+        color: #cad3e0;
+      }
+      #store a,
+      #sharing button.copylink {
+        margin-top: 19px;
+        font-weight: 600;
+        font-size: 14px;
+        width: 100%;
+      }
+      #shareurl {
+        width: 100%;
+        padding: 12px 10px;
+        border: 1px solid var(--line);
+        color: white;
+        background: var(--bg);
+        border-radius: 6px;
+        margin-top: 18px;
+        font-size: 14px;
+      }
+      #lang {
+        min-height: 40px;
+      }
+      .share {
+        min-height: 40px;
+      }
+      .note h3 {
+        margin-bottom: 10px;
+      }
+      .note b {
+        color: var(--accent);
+      }
+      .intro {
+        max-width: min(455px, 37vw);
+      }
+      @media (max-width: 1050px) {
+        .intro {
+          max-width: 100%;
+        }
+      }
+      @media (max-width: 680px) {
+        .offer {
+          padding: 24px 5%;
+          min-height: 228px;
+        }
+        .offer h2 {
+          font-size: 26px;
+        }
+        .offer:before {
+          background: linear-gradient(90deg, #051021ed, #0612238c 54%, transparent);
+        }
+        .offer img {
+          object-position: 76% center;
+        }
+        .offer .eyebrow {
+          font-size: 10px;
+        }
+        .offer button {
+          font-size: 13px;
+          padding: 9px 14px;
+        }
+        summary {
+          font-size: 15px;
+        }
+        details p {
+          font-size: 14px;
+        }
+        .share {
+          width: 30px;
+        }
+        .genre {
+          text-shadow: 0 1px 4px #000;
+        }
+      }
+      @media (min-width: 681px) and (max-width: 1190px) {
+        .land {
+          object-position: 82% center;
+        }
+        .pixel .land {
+          object-position: 69% center;
+        }
+        .hero:before {
+          background:
+            linear-gradient(90deg, #061022f7, #061022ad 42%, #06102206 76%),
+            linear-gradient(0deg, #080f1a, #080f1a5c 18%, transparent 35%);
+        }
+      }
+      @media (min-width: 681px) and (max-width: 900px) {
+        .land {
+          object-position: 88% center;
+        }
+        .pixel .land {
+          object-position: 76% center;
+        }
+        .hero:before {
+          background:
+            linear-gradient(90deg, #061022f7, #061022be 41%, #06102211 77%),
+            linear-gradient(0deg, #080f1a, #080f1a5c 18%, transparent 35%);
+        }
+        .intro {
+          max-width: 365px;
+        }
+      }
+      @media (min-width: 1770px) {
+        .land {
+          object-position: 62% 60%;
+        }
+      }
+      @media (max-height: 530px) and (orientation: landscape) {
+        .dialogTop,
+        .dialogBottom {
+          padding: 3px 14px;
+        }
+        dialog video,
+        dialog img {
+          max-height: calc(95dvh - 92px);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="#games"
+          ><img src="media/mark.svg" alt="" /><span>NQ<span>TRUNG</span></span></a
+        >
+        <nav id="nav">
+          <a class="active" href="#games" data-en="Games" data-vi="Trò chơi">Games</a
+          ><a href="#gallery" data-en="Gameplay" data-vi="Lối chơi">Gameplay</a
+          ><a href="#guide" data-en="How to play" data-vi="Hướng dẫn">How to play</a
+          ><a href="#faq" data-en="FAQ" data-vi="Hỏi đáp">FAQ</a>
+        </nav>
+        <div class="tools">
+          <button id="lang" title="English / Tiếng Việt" aria-label="English / Tiếng Việt">
+            <span data-icon="globe"></span><span id="language">EN</span></button
+          ><button class="share" id="share" aria-label="Share">
+            <span data-icon="share"></span><span data-en="Share" data-vi="Chia sẻ">Share</span></button
+          ><button id="menu" aria-label="Menu" aria-controls="nav" aria-expanded="false">
+            <span data-icon="menu"></span>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main>
+      <section class="hero" id="games">
+        <img class="land ageArt" src="media/age.webp" alt="" fetchpriority="high" /><img
+          class="land pixelArt"
+          src="media/pixel.webp"
+          alt=""
+          fetchpriority="low"
+        />
+        <div class="wrap heroInner">
+          <div class="copy">
+            <div id="genre" class="genre"></div>
+            <h1 id="title" aria-live="polite"><small>Age of</small> <strong>Shapes</strong></h1>
+            <p class="intro" id="intro"></p>
+            <div class="actions">
+              <a class="primary" id="play" href="http://nqtrung.ddns.net:7777/" target="_blank" rel="noopener"
+                ><span data-icon="pad"></span><span data-en="Play now" data-vi="Chơi ngay">Play now</span></a
+              >
+              <button class="alt" type="button" id="trailer">
+                <span data-icon="play"></span
+                ><span data-en="Watch trailer" data-vi="Xem trailer">Watch trailer</span>
+              </button>
+            </div>
+            <div class="platforms">
+              <a id="backup" href="https://qqtrung.github.io/age-of-shapes/" target="_blank" rel="noopener"
+                ><span data-icon="globe"></span
+                ><span data-en="Backup link" data-vi="Web dự phòng">Backup link</span></a
+              >
+              <a id="android" target="_blank" rel="noopener"><span data-icon="android"></span>Android</a>
+              <a id="windows" target="_blank" rel="noopener"><span data-icon="windows"></span>Windows</a>
+            </div>
+          </div>
+          <div class="shelf">
+            <div class="choose">
+              <button class="pick" aria-pressed="true"><img src="media/age.webp" alt="" />Age of Shapes</button
+              ><button class="pick" aria-pressed="false"><img src="media/pixel.webp" alt="" />Pixel League</button>
+            </div>
+            <div class="pages">
+              <span class="counter"><b id="number">01</b><i></i>02</span
+              ><button class="round" id="prev" aria-label="Previous game"><span data-icon="left"></span></button
+              ><button class="round" id="next" aria-label="Next game"><span data-icon="right"></span></button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="gallery" class="block wrap">
+        <div class="heading">
+          <h2 data-en="Gameplay" data-vi="Lối chơi">Gameplay</h2>
+          <button class="more" id="all">
+            <span data-icon="gallery"></span
+            ><span data-en="View all (5)" data-vi="Xem cả 5 ảnh">View all (5)</span>
+          </button>
+        </div>
+        <div id="shots" class="grid"></div>
+      </section>
+      <section id="guide" class="block">
+        <div class="wrap">
+          <div class="eyebrow" id="guideName"></div>
+          <div class="heading"><h2 data-en="How to play" data-vi="Hướng dẫn chơi">How to play</h2></div>
+          <div class="grid" id="tips"></div>
+          <div class="controls"><span data-icon="pad"></span><span id="keys"></span></div>
+        </div>
+      </section>
+      <section id="faq" class="block wrap">
+        <div class="heading">
+          <h2 data-en="Frequently asked questions" data-vi="Câu hỏi thường gặp">Frequently asked questions</h2>
+        </div>
+        <div id="answers"></div>
+      </section>
+      <section class="wrap offer">
+        <img id="otherArt" loading="lazy" alt="" />
+        <div>
+          <div class="eyebrow" data-en="Also try" data-vi="Thử thêm">Also try</div>
+          <h2 id="otherName"></h2>
+          <button id="other">
+            <span data-en="Explore game" data-vi="Khám phá game">Explore game</span><span data-icon="right"></span>
+          </button>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap">
+        <span>© 2026 NQ Trung</span
+        ><a href="#games"><span data-en="Back to top" data-vi="Lên đầu trang">Back to top</span> ↑</a>
+      </div>
+    </footer>
+    <dialog id="store" aria-labelledby="storeName">
+      <div class="dialogTop">
+        <span id="storeName"></span
+        ><button aria-label="Close" onclick="this.closest('dialog').close()">
+          <span data-icon="close"></span>
+        </button>
+      </div>
+      <p id="storeMessage"></p>
+      <a class="primary" id="storePlay" target="_blank" rel="noopener"
+        ><span data-icon="pad"></span
+        ><span data-en="Play in browser" data-vi="Chơi trên trình duyệt">Play in browser</span></a
+      ><a id="storeLink" target="_blank" rel="noopener"></a>
+    </dialog>
+    <dialog id="sharing" aria-labelledby="shareTitle">
+      <div class="dialogTop">
+        <span id="shareTitle"></span
+        ><button aria-label="Close" onclick="this.closest('dialog').close()">
+          <span data-icon="close"></span>
+        </button>
+      </div>
+      <p data-en="Invite a friend with this link." data-vi="Gửi đường dẫn này cho bạn bè để cùng chơi."></p>
+      <input id="shareurl" readonly aria-label="URL" /><button
+        id="copylink"
+        class="primary copylink"
+        aria-live="polite"
+      ></button>
+    </dialog>
+    <dialog id="viewer" aria-labelledby="caption">
+      <div class="dialogTop">
+        <span id="caption"></span><button id="close" aria-label="Close"><span data-icon="close"></span></button>
+      </div>
+      <video id="movie" controls playsinline preload="none" hidden></video><img id="photo" alt="" hidden />
+      <div class="dialogBottom">
+        <button class="round" id="back" aria-label="Previous image"><span data-icon="left"></span></button
+        ><span id="position"></span><a id="direct" target="_blank" rel="noopener"></a
+        ><button class="round" id="forward" aria-label="Next image"><span data-icon="right"></span></button>
+      </div>
+    </dialog>
+    <script>
+      const $ = (id) => document.getElementById(id);
+      const paths = {
+        share:
+          '<circle cx="6" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"/>',
+        pad: '<path d="M7 5h10c3 0 4 3 5 11 .5 4-2.5 5-5 2l-2-2H9l-2 2c-2.5 3-5.5 2-5-2C3 8 4 5 7 5Z"/><path d="M6 10.5h4M8 8.5v4M15 11.5h.2M18 9.5h.2"/>',
+        play: '<path fill="currentColor" d="M6 4v16l13-8Z"/>',
+        globe: '<circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M3 12h18"/>',
+        android:
+          '<path fill="currentColor" stroke="none" d="M1 18a11 11 0 0 1 22 0Z"/><path d="M7 10 4 5m13 5 3-5"/><path stroke="#081321" d="M7 14h.2M17 14h.2"/>',
+        windows:
+          '<path stroke="none" fill="currentColor" d="M1 4l9-1.2V11H1zm10.5-1.4L23 1v10H11.5zM1 12.5h9v8.6L1 20zm10.5 0H23V23l-11.5-1.7z"/>',
+        left: '<path d="m14.5 6-6 6 6 6"/>',
+        right: '<path d="m9.5 6 6 6-6 6"/>',
+        sword:
+          '<path d="M4 3l4 1 12 13-3 3L4 7zM14 19l5-5M18.5 18.5 22 22M4 17l4-4M2 22l5-5M5 14l5 5M14 8l3-4 4-1-1 4-4 4"/>',
+        flag: '<path d="M4 22V3c6-5 9 5 16 0v11c-7 5-10-5-16 0"/>',
+        gallery:
+          '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
+        expand: '<path d="M4 10V4h6m4 0h6v6M4 14v6h6m4 0h6v-6"/>',
+        external: '<path d="M5 19 19 5M7 5h12v12"/>',
+        menu: '<path d="M3 5h18M3 12h18M3 19h18"/>',
+        close: '<path d="m5 5 14 14M5 19 19 5"/>',
+      };
+      const icon = (name) => '<svg aria-hidden="true" viewBox="0 0 24 24">' + paths[name] + "</svg>";
+      document.querySelectorAll("[data-icon]").forEach((el) => (el.outerHTML = icon(el.dataset.icon)));
+
+      const games = [
+        {
+          key: "age",
+          name: "Age of Shapes",
+          slug: "age-of-shapes",
+          port: 7777,
+          app: "ageofshapes",
+          store: "9NK77NPLGV1G",
+          genres: ["Tower defense|Action RPG", "Thủ thành|Nhập vai hành động"],
+          intro: [
+            "Seven bells hang in the village. Last night they rang eight times. Follow the trail of a missing girl, rally your troops and defend the valley.",
+            "Ngôi làng chỉ có bảy quả chuông, nhưng đêm qua lại vang lên tám tiếng. Lần theo dấu cô gái mất tích, tập hợp quân lính và bảo vệ thung lũng.",
+          ],
+          shots: [
+            [
+              2,
+              "The Waiting Shore",
+              "Bến đợi",
+              "Pick up An’s trail at the east gate. Discover 60 regions across three stories.",
+              "Lần theo dấu An từ cổng đông. Khám phá 60 vùng đất qua 3 câu chuyện.",
+            ],
+            [
+              3,
+              "Hold the line",
+              "Giữ phòng tuyến",
+              "Spend wood on towers and gold on troops. Protect the keep across three maps, alone or with friends.",
+              "Dùng gỗ xây tháp, dùng vàng tuyển lính. Bảo vệ căn cứ trên 3 bản đồ, một mình hoặc cùng bạn bè.",
+            ],
+            [
+              1,
+              "Lead the charge",
+              "Dẫn quân ra trận",
+              "Choose one of six heroes. Aim skills in real time, upgrade equipment and take on bosses alongside your army.",
+              "Chọn một trong 6 tướng. Ngắm kỹ năng, nâng trang bị và sát cánh cùng quân lính để hạ trùm.",
+            ],
+            [5, "Storm defense", "Phòng thủ trong bão"],
+            [7, "Archer volley", "Loạt tên của cung thủ"],
+          ],
+          control: [
+            "Move with WASD or the joystick. Tap an attack or drag a skill to aim. In Explore, press M for the map and H to switch heroes.",
+            "Di chuyển bằng WASD hoặc cần ảo. Chạm để đánh, kéo kỹ năng để ngắm. Trong Explore, nhấn M mở bản đồ, H đổi tướng.",
+          ],
+          tips: [
+            [
+              "Choose your path",
+              "Chọn hành trình",
+              "Start with Explore to follow the story. For a single battle, choose Tower Defense. Open Connect to join friends in co-op or PvP.",
+              "Chọn Explore để theo cốt truyện hoặc Tower Defense để chơi một trận thủ thành. Vào Connect để cùng bạn bè phòng thủ hoặc đối đầu.",
+            ],
+            [
+              "Equip your hero",
+              "Trang bị cho tướng",
+              "Try the Marksman to fight from a distance or the Vanguard to take the front line. Open the backpack to buy armor before your first fight.",
+              "Thử xạ thủ để đánh từ xa hoặc chọn tướng đỡ đòn đi đầu. Mở ba lô để mua giáp trước khi giao tranh.",
+            ],
+            [
+              "Guard the side paths",
+              "Canh hai đường bên",
+              "Chop trees for wood. Place towers where the paths meet, but keep troops near the gates. Enemies can slip past the center.",
+              "Chặt cây lấy gỗ. Đặt tháp ở ngã ba nhưng nhớ giữ quân gần cổng. Địch có thể vòng qua hai bên.",
+            ],
+          ],
+        },
+        {
+          key: "pixel",
+          name: "Pixel League",
+          slug: "pixel-league",
+          port: 7779,
+          app: "pixelleague",
+          store: "9NV2BRT7QJ5M",
+          genres: ["Car soccer|Arcade racing", "Bóng đá xe|Đua xe arcade"],
+          intro: [
+            "Three minutes on the clock. Boost off the wall, flip into the ball and score at the buzzer. Then take your car to the racetrack.",
+            "Ba phút, hai khung thành và một chiếc xe tăng tốc bằng phản lực. Bật nhảy đón bóng, ghi bàn phút cuối hoặc tranh ngôi đầu trên đường đua.",
+          ],
+          shots: [
+            [
+              3,
+              "Neon derby",
+              "Derby dưới đèn neon",
+              "Boost, jump and flip into the ball. Practice against a bot or play 1v1 and 2v2 online.",
+              "Tăng tốc, bật nhảy và lộn xe đánh bóng. Tập với máy hoặc đấu trực tuyến 1v1 và 2v2.",
+            ],
+            [
+              2,
+              "Stunt racing",
+              "Đua xe mạo hiểm",
+              "Four circuits mix ramps, overpasses and nitro pickups. Line up the next turn before you land.",
+              "Bốn đường đua với dốc nhảy, cầu vượt và điểm nạp nitro. Căn hướng vào cua ngay khi còn trên không.",
+            ],
+            [
+              1,
+              "Master the bounce",
+              "Đọc đường bóng",
+              "Try four car classes in Free Play. Learn how a wall rebound can turn a defensive clear into a shot.",
+              "Thử 4 dòng xe trong Free Play. Tận dụng bóng nảy tường để biến một pha phá bóng thành cú sút.",
+            ],
+            [4, "The first bend", "Khúc cua đầu tiên"],
+            [5, "Midnight kickoff", "Giao bóng ban đêm"],
+          ],
+          control: [
+            "Steer with WASD or the arrow keys. Hold Shift to boost, Ctrl to drift and press Space to jump. On mobile, use the on-screen controls.",
+            "Lái xe bằng WASD hoặc phím mũi tên. Giữ Shift để tăng tốc, Ctrl để drift, nhấn Space để nhảy. Trên điện thoại, dùng các nút cảm ứng.",
+          ],
+          tips: [
+            [
+              "Start in Free Play",
+              "Tập trong Free Play",
+              "Pick a car and practice driving into the ball. Try a diagonal approach to redirect the ball instead of pushing straight ahead.",
+              "Chọn xe và tập chạm bóng. Thử lao vào bóng theo góc chéo để đổi hướng thay vì chỉ đẩy thẳng.",
+            ],
+            [
+              "Time the jump",
+              "Căn lúc bật nhảy",
+              "Use boost to close the gap, then jump just before contact. Keep some boost in reserve so you can get back to defend.",
+              "Tăng tốc áp sát rồi bật nhảy ngay trước khi chạm bóng. Nhớ để dành một ít năng lượng để kịp quay về phòng thủ.",
+            ],
+            [
+              "Take the inside line",
+              "Ôm cua",
+              "Switch to Race for a change of pace. Drift into bends, straighten the car on exit and use your boost on the open straight.",
+              "Chuyển sang Race để đổi nhịp. Drift khi vào cua, trả thẳng lái lúc thoát cua rồi tăng tốc trên đoạn đường thẳng.",
+            ],
+          ],
+        },
+      ];
+      let locale = navigator.language;
+      try {
+        locale = localStorage.getItem("lang") || locale;
+      } catch {}
+      let current = location.hash === "#pixel-league" ? 1 : 0,
+        vi = Number(locale.startsWith("vi")),
+        photoIndex = 0;
+      const lang = (en, vn) => (vi ? vn : en);
+      const viewer = $("viewer"),
+        movie = $("movie"),
+        photo = $("photo");
+      const picks = [...document.querySelectorAll(".pick")];
+      function render() {
+        const g = games[current];
+        document.title = g.name + lang(" — Play online | NQ Trung", " — Chơi trực tuyến | NQ Trung");
+        document.body.classList.toggle("pixel", !!current);
+        document.documentElement.lang = vi ? "vi" : "en";
+        $("language").textContent = vi ? "VI" : "EN";
+        $("lang").title = vi ? "English" : "Tiếng Việt";
+        document.querySelectorAll("[data-en]").forEach((el) => (el.textContent = el.dataset[vi ? "vi" : "en"]));
+        $("title").innerHTML = current
+          ? "Pixel <strong>League</strong>"
+          : "<small>Age of</small> <strong>Shapes</strong>";
+        $("genre").innerHTML = icon(current ? "flag" : "sword") + g.genres[vi].split("|").join("<i></i>");
+        $("intro").textContent = g.intro[vi];
+        $("play").href = "http://nqtrung.ddns.net:" + g.port + "/";
+        $("backup").href = "https://qqtrung.github.io/" + g.slug + "/";
+        $("windows").href = "https://apps.microsoft.com/detail/" + g.store + "?hl=en-us&gl=VN&ocid=pdpshare";
+        $("android").href =
+          "https://play.google.com/store/apps/details?id=com.application." + g.app + "&pcampaignid=web_share";
+        for (const id of ["play", "backup", "android", "windows"]) $(id).title = $(id).href;
+        $("number").textContent = "0" + (current + 1);
+        picks.forEach((el, i) => el.setAttribute("aria-pressed", i === current));
+        $("shots").innerHTML = g.shots
+          .slice(0, 3)
+          .map(
+            (s, i) =>
+              '<button class="shot" data-index="' +
+              i +
+              '"><span class="frame"><img src="media/' +
+              g.key +
+              s[0] +
+              '.webp" alt="" loading="lazy">' +
+              icon("expand") +
+              "</span><span><strong>" +
+              s[vi + 1] +
+              '</strong><span class="desc">' +
+              s[vi + 3] +
+              "</span></span></button>",
+          )
+          .join("");
+        $("keys").textContent = g.control[vi];
+        $("guideName").textContent = g.name;
+        $("tips").innerHTML = g.tips
+          .map(
+            (s, i) =>
+              '<article class="note"><b>0' +
+              (i + 1) +
+              "</b><h3>" +
+              s[vi] +
+              "</h3><p>" +
+              s[2 + vi] +
+              "</p></article>",
+          )
+          .join("");
+        const questions = [
+          [
+            "Can I play without installing anything?",
+            "Có cần cài đặt để chơi không?",
+            "No installation needed. Choose Play now to open the game in a new tab. On a phone, rotate to landscape for a wider view and tap once to enable sound.",
+            "Không cần cài đặt. Chọn Chơi ngay để mở game trong tab mới. Trên điện thoại, hãy xoay ngang màn hình và chạm một lần để bật âm thanh.",
+          ],
+          current
+            ? [
+                "Can I practice solo?",
+                "Mình có thể tập một mình không?",
+                "Yes. Free Play lets you practice with the ball. Try 1v1 vs Bot for a timed match, or Multiplayer for 1v1 and 2v2 games with other players.",
+                "Có. Vào Free Play để tập với bóng hoặc 1v1 vs Bot để đấu tính giờ với máy. Chọn Multiplayer nếu muốn đấu 1v1 hoặc 2v2 với người khác.",
+              ]
+            : [
+                "Can I switch heroes without starting over?",
+                "Đổi tướng có phải chơi lại từ đầu không?",
+                "In Explore, press H or tap the hero icon to switch between the six classes. Your gear stays with you. You can also save at any time with the disk icon.",
+                "Trong Explore, nhấn H hoặc chạm biểu tượng tướng để đổi giữa 6 lớp nhân vật mà vẫn giữ trang bị. Chạm biểu tượng đĩa mềm để lưu bất cứ lúc nào.",
+              ],
+          [
+            "Can I play on Android or Windows?",
+            "Chơi được trên Android và Windows không?",
+            "Yes, both support browser play. Select Android or Windows above to check the store version for your device. If it isn’t listed in your region, use the web version.",
+            "Có, cả hai đều chơi được trên trình duyệt. Chọn Android hoặc Windows ở đầu trang để kiểm tra bản trên cửa hàng. Nếu chưa có tại khu vực của bạn, hãy chọn bản web.",
+          ],
+          [
+            "What if the game won’t load?",
+            "Nếu không mở được game thì sao?",
+            "Use the backup link to launch the same game on a different site. Online matches still need the game server. Browser saves are separate for each site.",
+            "Chọn Web dự phòng để mở cùng game trên trang khác. Trận trực tuyến vẫn cần máy chủ game. Dữ liệu lưu trên trình duyệt được lưu riêng theo từng trang.",
+          ],
+        ];
+        $("answers").innerHTML = questions
+          .map(
+            (q, i) =>
+              "<details><summary>" +
+              q[vi] +
+              "</summary><p>" +
+              q[vi + 2] +
+              (i === 3
+                ? ' <a style="color:var(--accent)" target="_blank" rel="noopener" href="' +
+                  $("backup").href +
+                  '">' +
+                  lang("Open backup", "Mở web dự phòng") +
+                  " ↗</a>"
+                : "") +
+              "</p></details>",
+          )
+          .join("");
+        $("otherName").textContent = games[1 - current].name;
+        $("otherArt").src = "media/" + games[1 - current].key + ".webp";
+        $("share").setAttribute("aria-label", lang("Share", "Chia sẻ"));
+        document
+          .querySelectorAll("dialog button[onclick]")
+          .forEach((el) => el.setAttribute("aria-label", lang("Close", "Đóng")));
+        for (const [id, label] of Object.entries({
+          prev: ["Previous game", "Game trước"],
+          next: ["Next game", "Game sau"],
+          close: ["Close", "Đóng"],
+          back: ["Previous image", "Ảnh trước"],
+          forward: ["Next image", "Ảnh sau"],
+        }))
+          $(id).setAttribute("aria-label", label[vi]);
+      }
+      for (const id of ["android", "windows"]) {
+        $(id).onclick = (event) => {
+          if (!current && id === "windows") return;
+          event.preventDefault();
+          const shop = id === "android" ? "Google Play" : "Microsoft Store";
+          $("storeName").textContent = games[current].name + " · " + shop;
+          $("storeMessage").textContent = lang(
+            "The store listing may be unavailable. You can play right now in your browser or check the store directly.",
+            "Trang cửa hàng có thể chưa khả dụng. Bạn có thể chơi ngay trên trình duyệt hoặc kiểm tra trực tiếp trên cửa hàng.",
+          );
+          $("storeLink").href = $(id).href;
+          $("storeLink").textContent = lang("Check ", "Kiểm tra trên ") + shop + " ↗";
+          $("storePlay").href = $("play").href;
+          $("store").showModal();
+        };
+      }
+      $("share").onclick = () => {
+        const g = games[current],
+          url = "https://qqtrung.github.io/#" + g.slug;
+        $("shareTitle").textContent = lang("Share ", "Chia sẻ ") + g.name;
+        $("shareurl").value = url;
+        $("copylink").textContent = lang("Copy link", "Sao chép liên kết");
+        $("sharing").showModal();
+      };
+      $("copylink").onclick = async () => {
+        try {
+          await navigator.clipboard.writeText($("shareurl").value);
+          $("copylink").textContent = lang("Link copied!", "Đã sao chép!");
+        } catch {
+          $("shareurl").select();
+          $("copylink").textContent = lang(
+            "Select and copy the link above",
+            "Chọn và sao chép liên kết phía trên",
+          );
+        }
+      };
+      for (const dialog of [$("sharing"), $("store")])
+        dialog.onclick = (e) => {
+          if (e.target === dialog) dialog.close();
+        };
+      function select(i) {
+        current = i;
+        render();
+        history.replaceState(null, "", "#" + games[i].slug);
+      }
+      picks.forEach((el, i) => (el.onclick = () => select(i)));
+      $("prev").onclick = $("next").onclick = () => select(1 - current);
+      $("other").onclick = () => {
+        select(1 - current);
+        window.scrollTo(0, 0);
+      };
+      $("lang").onclick = () => {
+        vi = 1 - vi;
+        try {
+          localStorage.setItem("lang", vi ? "vi" : "en");
+        } catch {}
+        render();
+      };
+      function toggleMenu(show) {
+        $("nav").classList.toggle("open", show);
+        $("menu").setAttribute("aria-expanded", show);
+      }
+      $("menu").onclick = () => toggleMenu(!$("nav").classList.contains("open"));
+      document.addEventListener("click", (e) => {
+        if (!e.target.closest("#menu")) toggleMenu(false);
+      });
+      function openMedia(video) {
+        movie.hidden = !video;
+        photo.hidden = video;
+        $("back").hidden = $("forward").hidden = video;
+        if (!viewer.open) viewer.showModal();
+      }
+      function gallery(i) {
+        const g = games[current];
+        photoIndex = (i + g.shots.length) % g.shots.length;
+        const s = g.shots[photoIndex];
+        photo.src = "media/" + g.key + s[0] + ".webp";
+        photo.alt = g.name + " — " + s[1 + vi];
+        $("caption").textContent = photo.alt;
+        $("position").textContent = photoIndex + 1 + " / " + g.shots.length;
+        $("direct").textContent = lang("Full image ↗", "Ảnh gốc ↗");
+        $("direct").href = photo.src;
+        openMedia(false);
+      }
+      $("shots").onclick = (e) => {
+        const el = e.target.closest("button");
+        if (el) gallery(Number(el.dataset.index));
+      };
+      $("all").onclick = () => gallery(0);
+      $("back").onclick = () => gallery(photoIndex - 1);
+      $("forward").onclick = () => gallery(photoIndex + 1);
+      $("trailer").onclick = () => {
+        const g = games[current];
+        $("caption").textContent = g.name + " — Gameplay Trailer";
+        movie.src = "media/" + g.key + ".mp4";
+        movie.poster = "media/" + g.key + g.shots[0][0] + ".webp";
+        movie.innerHTML = vi
+          ? '<track kind="subtitles" label="Tiếng Việt" srclang="vi" src="media/' + g.key + '-vi.vtt" default>'
+          : "";
+        $("position").textContent = "HD  ·  00:" + (current ? 20 : 24);
+        $("direct").textContent = lang("Open video ↗", "Mở video ↗");
+        $("direct").href = movie.src;
+        openMedia(true);
+        movie.play().catch(() => {});
+      };
+      $("close").onclick = () => viewer.close();
+      viewer.onclick = (e) => {
+        if (e.target === viewer) viewer.close();
+      };
+      viewer.onclose = () => {
+        movie.pause();
+        movie.removeAttribute("src");
+        movie.load();
+      };
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") toggleMenu(false);
+        if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+        if (viewer.open) {
+          if (movie.hidden) gallery(photoIndex + (e.key === "ArrowRight" ? 1 : -1));
+        } else if (!document.querySelector("dialog[open]") && window.scrollY < 250 && !e.altKey && !e.ctrlKey)
+          select(1 - current);
+      });
+      let start;
+      function swipe(el, fn) {
+        el.addEventListener("touchstart", (e) => (start = e.touches[0]), { passive: true });
+        el.addEventListener(
+          "touchend",
+          (e) => {
+            if (!start) return;
+            let dx = e.changedTouches[0].clientX - start.clientX,
+              dy = e.changedTouches[0].clientY - start.clientY;
+            if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 2) fn(dx < 0 ? 1 : -1);
+            start = null;
+          },
+          { passive: true },
+        );
+      }
+      swipe($("games"), () => select(1 - current));
+      swipe(photo, (d) => gallery(photoIndex + d));
+      const links = [...document.querySelectorAll("nav a")];
+      function syncNav() {
+        let active = links.filter((a) => $(a.hash.slice(1)).getBoundingClientRect().top <= 120).pop() || links[0];
+        if (window.scrollY + innerHeight >= document.documentElement.scrollHeight - 3) active = links.at(-1);
+        links.forEach((a) => a.classList.toggle("active", a === active));
+      }
+      window.addEventListener("scroll", syncNav, { passive: true });
+      window.addEventListener("hashchange", () => {
+        const i = games.findIndex((g) => location.hash === "#" + g.slug);
+        if (i >= 0) {
+          current = i;
+          render();
+          window.scrollTo(0, 0);
+        }
+      });
+      render();
+      syncNav();
+    </script>
+  </body>
+</html>
