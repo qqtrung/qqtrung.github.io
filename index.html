@@ -1167,6 +1167,111 @@
           max-height: calc(95dvh - 92px);
         }
       }
+
+      #contact {
+        padding: 38px 0 44px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 22px;
+        border-top: 1px solid var(--line);
+      }
+      #contact h2 {
+        font-size: 32px;
+      }
+      #contact p {
+        margin-top: 6px;
+        font-size: 15px;
+        color: var(--dim);
+      }
+      .address {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 12px 14px 12px 20px;
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+      }
+      .address a {
+        font-size: 15px;
+        font-weight: 600;
+        overflow-wrap: anywhere;
+      }
+      .address svg {
+        color: var(--accent);
+      }
+      #copyEmail {
+        width: 40px;
+        height: 40px;
+        border-radius: 8px;
+        flex: none;
+        background: #ffffff0d;
+      }
+      #copyEmail:hover {
+        background: #ffffff20;
+      }
+      #copyEmail svg {
+        width: 18px;
+      }
+      #notice {
+        position: fixed;
+        z-index: 10;
+        bottom: 18px;
+        left: 50%;
+        transform: translateX(-50%);
+        padding: 12px 18px;
+        border-radius: 8px;
+        background: var(--accent);
+        color: #081321;
+        font-weight: 600;
+        box-shadow: 0 4px 16px #0006;
+        font-size: 14px;
+        white-space: nowrap;
+      }
+      #notice:empty {
+        display: none;
+      }
+      @media (max-width: 980px) {
+        #contact {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+        .address {
+          width: 100%;
+          justify-content: space-between;
+        }
+        nav {
+          gap: 14px;
+        }
+        .bar {
+          gap: 10px;
+        }
+        .tools {
+          gap: 12px;
+        }
+      }
+      @media (max-width: 880px) and (min-width: 821px) {
+        .share span {
+          display: none;
+        }
+        .share {
+          padding: 8px;
+        }
+      }
+      @media (max-width: 480px) {
+        .address {
+          padding: 9px;
+          gap: 6px;
+        }
+        .address a {
+          font-size: clamp(11px, 3.4vw, 15px);
+          gap: 7px;
+        }
+        #contact p {
+          font-size: 14px;
+        }
+      }
     </style>
   </head>
   <body>
@@ -1180,6 +1285,7 @@
           ><a href="#gallery" data-en="Gameplay" data-vi="Lối chơi">Gameplay</a
           ><a href="#guide" data-en="How to play" data-vi="Hướng dẫn">How to play</a
           ><a href="#faq" data-en="FAQ" data-vi="Hỏi đáp">FAQ</a>
+          <a href="#contact" data-en="Contact" data-vi="Liên hệ">Contact</a>
         </nav>
         <div class="tools">
           <button id="lang" title="English / Tiếng Việt" aria-label="English / Tiếng Việt">
@@ -1269,6 +1375,30 @@
             <span data-en="Explore game" data-vi="Khám phá game">Explore game</span><span data-icon="right"></span>
           </button>
         </div>
+      </section>
+      <section class="wrap" id="contact">
+        <div>
+          <h2 data-en="Contact" data-vi="Liên hệ">Contact</h2>
+          <p
+            data-en="Found a bug or have an idea for a game? Send me an email."
+            data-vi="Bạn gặp lỗi hay có ý tưởng cho game? Gửi email cho mình nhé."
+          ></p>
+        </div>
+        <div class="address">
+          <a id="email" href="mailto:nqtrung21112005@gmail.com">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="2" y="4" width="20" height="16" rx="3" />
+              <path d="m3 6 9 7 9-7" /></svg
+            ><span>nqtrung21112005@gmail.com</span></a
+          >
+          <button id="copyEmail" aria-label="Copy email address">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="8" y="8" width="13" height="13" rx="2" />
+              <path d="M15 5V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h1" />
+            </svg>
+          </button>
+        </div>
+        <span id="notice" role="status"></span>
       </section>
     </main>
     <footer>
@@ -1411,7 +1541,7 @@
           slug: "pixel-league",
           port: 7779,
           app: "pixelleague",
-          store: "9NV2BRT7QJ5M",
+          store: "9P9RNVG1NVDP",
           genres: ["Car soccer|Arcade racing", "Bóng đá xe|Đua xe arcade"],
           intro: [
             "Three minutes on the clock. Boost off the wall, flip into the ball and score at the buzzer. Then take your car to the racetrack.",
@@ -1483,6 +1613,8 @@
       function render() {
         const g = games[current];
         document.title = g.name + lang(" — Play online | NQ Trung", " — Chơi trực tuyến | NQ Trung");
+        $("copyEmail").title = lang("Copy email address", "Sao chép địa chỉ email");
+        $("copyEmail").setAttribute("aria-label", $("copyEmail").title);
         document.body.classList.toggle("pixel", !!current);
         document.documentElement.lang = vi ? "vi" : "en";
         $("language").textContent = vi ? "VI" : "EN";
@@ -1598,22 +1730,19 @@
         }))
           $(id).setAttribute("aria-label", label[vi]);
       }
-      for (const id of ["android", "windows"]) {
-        $(id).onclick = (event) => {
-          if (!current && id === "windows") return;
-          event.preventDefault();
-          const shop = id === "android" ? "Google Play" : "Microsoft Store";
-          $("storeName").textContent = games[current].name + " · " + shop;
-          $("storeMessage").textContent = lang(
-            "The store listing may be unavailable. You can play right now in your browser or check the store directly.",
-            "Trang cửa hàng có thể chưa khả dụng. Bạn có thể chơi ngay trên trình duyệt hoặc kiểm tra trực tiếp trên cửa hàng.",
-          );
-          $("storeLink").href = $(id).href;
-          $("storeLink").textContent = lang("Check ", "Kiểm tra trên ") + shop + " ↗";
-          $("storePlay").href = $("play").href;
-          $("store").showModal();
-        };
-      }
+      $("android").onclick = (event) => {
+        event.preventDefault();
+        const shop = "Google Play";
+        $("storeName").textContent = games[current].name + " · " + shop;
+        $("storeMessage").textContent = lang(
+          "The store listing may be unavailable. You can play right now in your browser or check the store directly.",
+          "Trang cửa hàng có thể chưa khả dụng. Bạn có thể chơi ngay trên trình duyệt hoặc kiểm tra trực tiếp trên cửa hàng.",
+        );
+        $("storeLink").href = $("android").href;
+        $("storeLink").textContent = lang("Check ", "Kiểm tra trên ") + shop + " ↗";
+        $("storePlay").href = $("play").href;
+        $("store").showModal();
+      };
       $("share").onclick = () => {
         const g = games[current],
           url = "https://qqtrung.github.io/#" + g.slug;
@@ -1692,12 +1821,12 @@
       $("trailer").onclick = () => {
         const g = games[current];
         $("caption").textContent = g.name + " — Gameplay Trailer";
-        movie.src = "media/" + g.key + ".mp4";
+        movie.src = "media/" + g.key + ".mp4?v=2";
         movie.poster = "media/" + g.key + g.shots[0][0] + ".webp";
         movie.innerHTML = vi
-          ? '<track kind="subtitles" label="Tiếng Việt" srclang="vi" src="media/' + g.key + '-vi.vtt" default>'
+          ? '<track kind="subtitles" label="Tiếng Việt" srclang="vi" src="media/' + g.key + '-vi.vtt?v=2" default>'
           : "";
-        $("position").textContent = "HD  ·  00:" + (current ? 20 : 24);
+        $("position").textContent = "HD  ·  00:" + (current ? 24 : 30);
         $("direct").textContent = lang("Open video ↗", "Mở video ↗");
         $("direct").href = movie.src;
         openMedia(true);
@@ -1737,6 +1866,23 @@
       }
       swipe($("games"), () => select(1 - current));
       swipe(photo, (d) => gallery(photoIndex + d));
+      let noticeTimer;
+      $("copyEmail").onclick = async () => {
+        const address = $("email").querySelector("span");
+        try {
+          await navigator.clipboard.writeText(address.textContent);
+          $("notice").textContent = lang("Email copied", "Đã sao chép email");
+        } catch {
+          const range = document.createRange();
+          range.selectNodeContents(address);
+          const selection = window.getSelection();
+          selection.removeAllRanges();
+          selection.addRange(range);
+          $("notice").textContent = lang("Copy the selected email", "Hãy sao chép email đã chọn");
+        }
+        clearTimeout(noticeTimer);
+        noticeTimer = setTimeout(() => ($("notice").textContent = ""), 2700);
+      };
       const links = [...document.querySelectorAll("nav a")];
       function syncNav() {
         let active = links.filter((a) => $(a.hash.slice(1)).getBoundingClientRect().top <= 120).pop() || links[0];
