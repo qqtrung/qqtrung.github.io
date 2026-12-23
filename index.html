@@ -1818,15 +1818,18 @@
       $("all").onclick = () => gallery(0);
       $("back").onclick = () => gallery(photoIndex - 1);
       $("forward").onclick = () => gallery(photoIndex + 1);
+      movie.onloadedmetadata = () => {
+        const seconds = Math.floor(movie.duration);
+        const time = [Math.floor(seconds / 60), seconds % 60].map((n) => String(n).padStart(2, "0")).join(":");
+        $("position").textContent = movie.videoHeight + "p  ·  " + time;
+      };
       $("trailer").onclick = () => {
         const g = games[current];
-        $("caption").textContent = g.name + " — Gameplay Trailer";
-        movie.src = "media/" + g.key + ".mp4?v=2";
+        $("caption").textContent = g.name + lang(" — Gameplay Trailer", " — Trailer trò chơi");
+        movie.lang = document.documentElement.lang;
+        movie.src = "media/" + g.key + "-" + movie.lang + ".mp4";
         movie.poster = "media/" + g.key + g.shots[0][0] + ".webp";
-        movie.innerHTML = vi
-          ? '<track kind="subtitles" label="Tiếng Việt" srclang="vi" src="media/' + g.key + '-vi.vtt?v=2" default>'
-          : "";
-        $("position").textContent = "HD  ·  00:" + (current ? 24 : 30);
+        $("position").textContent = "";
         $("direct").textContent = lang("Open video ↗", "Mở video ↗");
         $("direct").href = movie.src;
         openMedia(true);
